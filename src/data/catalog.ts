@@ -19,6 +19,8 @@ export type Release = {
   year: number;
   date: string;
   playlistId?: string;
+  /** Path under public/, for example "/covers/jeevan.jpg". */
+  cover?: string;
   tracks: Track[];
 };
 
@@ -36,6 +38,7 @@ export const releases: Release[] = [
     kind: "EP",
     year: 2023,
     date: "2023-10-13",
+    cover: "/covers/jeevan.jpg",
     playlistId: "OLAK5uy_lP9SGMphc3NiCxlvUQkbfwmEgvX1uqgTM",
     tracks: [
       { title: "Departure", videoId: "nhZ3GJcKU9A" },
@@ -52,6 +55,7 @@ export const releases: Release[] = [
     kind: "Album",
     year: 2023,
     date: "2023-10-06",
+    cover: "/covers/philadelphia-rebirth.jpg",
     playlistId: "OLAK5uy_ndtDPM1S3LtQjo8VjJDBO6-8UVsINHzwQ",
     tracks: [
       { title: "Intertwine", videoId: "o3dg0YsxiU8" },
@@ -72,6 +76,7 @@ export const releases: Release[] = [
     kind: "EP",
     year: 2023,
     date: "2023-06-23",
+    cover: "/covers/the-tunnel-ep.jpg",
     playlistId: "OLAK5uy_mzx6GmUaS-RRoDGb5bZODa4EPn3ICHVCs",
     tracks: [
       { title: "Wise Tunnel Woman", videoId: "B0gB23TNI64" },
@@ -84,6 +89,7 @@ export const releases: Release[] = [
     kind: "Single",
     year: 2023,
     date: "2023-06-14",
+    cover: "/covers/morningstar.jpg",
     playlistId: "OLAK5uy_mHfJuYaFdPTnL077vt9qwdqKJe3lcwnx4",
     tracks: [{ title: "Morningstar", videoId: "Ir3YFjKWJFM" }],
   },
@@ -93,6 +99,7 @@ export const releases: Release[] = [
     kind: "Album",
     year: 2023,
     date: "2023-05-02",
+    cover: "/covers/fibonacci-mantras.jpg",
     playlistId: "OLAK5uy_n0UANof3OxrVDANfaMWYtpLeETofg6tk4",
     tracks: [
       { title: "Twenty One", videoId: "Dv8RAT81PuU" },
@@ -110,6 +117,7 @@ export const releases: Release[] = [
     kind: "Single",
     year: 2022,
     date: "2022",
+    cover: "/covers/freight.jpg",
     tracks: [{ title: "Freight", videoId: "NquGOLjzURw" }],
   },
   {
@@ -118,6 +126,7 @@ export const releases: Release[] = [
     kind: "Single",
     year: 2021,
     date: "2021-09-29",
+    cover: "/covers/bracelet.jpg",
     playlistId: "OLAK5uy_lavpAcRZXgI-mEqbrXdK-BtdF3fTgtesk",
     tracks: [{ title: "Bracelet", videoId: "GNsRmt1_-sQ" }],
   },
@@ -127,6 +136,7 @@ export const releases: Release[] = [
     kind: "Single",
     year: 2021,
     date: "2021-09-29",
+    cover: "/covers/freedom-pills.jpg",
     playlistId: "OLAK5uy_lv2VaY4WPj6Uq7ayc7ZcocvcMkL2mfa1A",
     tracks: [{ title: "Freedom Pills", videoId: "kc-RWx2esx8" }],
   },
@@ -136,6 +146,7 @@ export const releases: Release[] = [
     kind: "Single",
     year: 2021,
     date: "2021-09-29",
+    cover: "/covers/growth.jpg",
     playlistId: "OLAK5uy_mBfF-8dWW5Mtze1ggH9oocUCL9YUZeWM4",
     tracks: [{ title: "Growth", videoId: "bMPI8K8pSUw" }],
   },
@@ -145,6 +156,7 @@ export const releases: Release[] = [
     kind: "Single",
     year: 2021,
     date: "2021-09-24",
+    cover: "/covers/your-story.jpg",
     playlistId: "OLAK5uy_n2JNLV2ffV13D5qtOPWWYSsjpJEO2Ch9o",
     tracks: [{ title: "Your Story", videoId: "BSt5ZXMPMJw" }],
   },
@@ -154,6 +166,7 @@ export const releases: Release[] = [
     kind: "Single",
     year: 2021,
     date: "2021-09-22",
+    cover: "/covers/first-sunset.jpg",
     playlistId: "OLAK5uy_nsUw1W8HxwgBZnSQGbHbsdiYEtTCuIyi4",
     tracks: [{ title: "First Sunset", videoId: "GRw1Z5LkeJo" }],
   },
@@ -163,6 +176,7 @@ export const releases: Release[] = [
     kind: "Single",
     year: 2021,
     date: "2021-05-07",
+    cover: "/covers/rhinoceros.jpg",
     playlistId: "OLAK5uy_kjpLUArb8-manwroLRgbeYseUlrK5jRFU",
     tracks: [{ title: "Rhinoceros", videoId: "K7ZEloCCujU" }],
   },
@@ -172,6 +186,7 @@ export const releases: Release[] = [
     kind: "Single",
     year: 2021,
     date: "2021-04-30",
+    cover: "/covers/buffalo.jpg",
     tracks: [{ title: "Buffalo", videoId: "w3OypKEZoJ4" }],
   },
   {
@@ -180,6 +195,7 @@ export const releases: Release[] = [
     kind: "Single",
     year: 2021,
     date: "2021-04-09",
+    cover: "/covers/beautiful.jpg",
     tracks: [{ title: "Beautiful", videoId: "6Uzl3LIiVmo" }],
   },
   {
@@ -188,6 +204,7 @@ export const releases: Release[] = [
     kind: "Album",
     year: 2020,
     date: "2020-11-06",
+    cover: "/covers/bushido-flamingo.jpg",
     playlistId: "OLAK5uy_m6oN9H-UCPvPIyk6PRS_2j4uL13PSU2pE",
     tracks: [
       { title: "The Sky Stood Still (feat. Barabbas T. Jones)", videoId: "C7X8gkZ6UmU" },

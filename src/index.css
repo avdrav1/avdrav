@@ -4,42 +4,30 @@
 @tailwind utilities;
 
 @layer base {
-  html { scroll-behavior: smooth; }
-  body { @apply bg-surface text-primary font-sans text-body antialiased; }
-  ::selection { background: var(--special); color: var(--on-special); }
-  :focus-visible { outline: none; box-shadow: var(--link-focus); border-radius: 4px; }
+  body { @apply bg-paper text-ink font-mono antialiased; font-size: 14px; line-height: 1.5; }
+  a { color: var(--blue); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--red); }
+  ::selection { background: var(--blue); color: #FFFFFF; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  [id] { scroll-margin-top: 16px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
 }
 
 @layer components {
-  /* Button — 32px, four fills. See design system › Button. */
-  .ctl { @apply box-border inline-flex items-center justify-center gap-0.5x min-h-control py-0.75x px-1.5x rounded-4 text-h4 whitespace-nowrap cursor-pointer transition-opacity duration-200 select-none; }
-  .ctl:focus-visible { box-shadow: var(--button-focus); }
-  .ctl:active, .ctl[disabled] { opacity: 0.4; }
-  .ctl svg { @apply w-2x h-2x fill-current shrink-0; }
-  .ctl-primary { @apply bg-primary text-surface; }
-  .ctl-secondary { @apply bg-highlight text-primary; }
-  .ctl-tertiary { @apply bg-surface text-primary; }
-  .ctl-special { @apply bg-special text-on-special; }
-  .ctl-pill { @apply rounded-100; }
-  .ctl-small { @apply text-captions font-normal; }
-  .ctl:hover > span, .ctl:hover > svg { opacity: 0.4; }
-  .ctl-special:hover > span, .ctl-special:hover > svg { opacity: 1; }
+  /* Content column. */
+  .page { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px); }
 
-  /* Tag — 24px pill. */
-  .tag { @apply box-border inline-flex items-center h-tag py-0.25x px-1x rounded-100 bg-highlight text-primary text-body whitespace-nowrap cursor-pointer; }
-  .tag[aria-pressed="true"] { @apply bg-primary text-surface; }
-  .tag:focus-visible { box-shadow: var(--link-focus) inset; }
+  /* Eyebrows, nav and small links: Plex Mono 12px caps. */
+  .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
 
-  /* Eyebrow — heading6 uppercase. */
-  .eyebrow { @apply text-h6 uppercase text-secondary; }
-
-  /* Artwork — always carries the image border ring. */
-  .art { @apply relative overflow-hidden bg-highlight shadow-image-border; }
-  .art img { @apply block w-full h-full object-cover; }
-  .art::after { content: ""; @apply absolute inset-0 shadow-image-border pointer-events-none; }
-
-  /* Links */
-  .link-primary { @apply text-primary font-semibold hover:opacity-40 transition-opacity; }
-  .link-secondary { @apply text-secondary hover:opacity-40 transition-opacity; }
-  .link-standard { @apply text-link hover:underline; }
+  /* Buttons: 44px rectangles, filled blue or ink outline. */
+  .btn { @apply label inline-flex items-center cursor-pointer; min-height: 44px; padding: 0 20px; text-decoration: none; }
+  .btn-blue { background: var(--blue); color: #FFFFFF; }
+  .btn-blue:hover { background: var(--ink); color: #FFFFFF; }
+  .btn-outline { border: 2px solid var(--ink); color: var(--ink); }
+  .btn-outline:hover { background: var(--ink); color: var(--paper); }
 }
